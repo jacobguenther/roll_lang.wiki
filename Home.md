@@ -1,0 +1,265 @@
+# Roll Lang
+
+## Help
+
+* Quick Guide
+* Advanced Features
+* Formal Grammer(EBNF)
+
+## Quick Guide
+
+* Rolling
+* Inline Rolls
+* Inline Comments
+* Dice
+* Computed Dice
+* Math Operations
+* Builtin Functions
+
+### Rolling
+
+    /r [roll goes here]
+    /r [roll goes here] \
+    /roll [roll goes here]
+    /roll [roll goes here] \
+
+Rolls start with a **/r** or **/roll** and end with an optional **\\**. Text can be placed before or after a roll which can be useful to give the roll context. The optional backslash is used to denote the end of the roll. This is useful if you want to include text after your roll that could be interpreted as part of it.
+
+For example:
+
+    Rolling my attack /r d20 + 3 +3 is my str modifier
+
+This would print the result of the 20 sided dice roll plus 6.
+
+    Rolling my attack (8) + 3 + 3 = 14 is my str modifier
+
+So to exclude the second + 3 we use a backslash like so
+
+    Rolling my attack /r d20 + 3 \ +3 is my str modifier
+
+    
+### Inline Rolls
+
+    [[ [roll goes here] ]]
+
+Inline rolls can be used on their own or embedded in a larger roll. They will only display their final result.
+Inline rolls can be useful if you want to group all of your modifiers together.
+
+    Rolling my attack /r d20 + [[ 3 + 4]]
+
+This would display
+
+    Rolling my attack (12) + (7) = 19
+
+### Inline Comments
+
+    [comment goes here]
+
+You can add comments inside your roll by surrounding your comment with braces. This can be useful for labelling parts of your roll.
+
+    I deal /r d6[spear] + 3[str mod] + 4[prof bonus] \ damage
+
+    I deal (4)[spear] + 3[str mod] + 4[prof bonus] = 11 damage
+
+Comments can be combined with inline rolls like so
+
+    I deal /r d6[spear] + [[ 3[str mod] + 4[prof bonus] ]][modifiers] \ damage
+
+    I deal (4)[spear] + (7)[modifiers] = 11 damage
+
+### Dice
+
+    dN
+    XdN
+
+    Where
+        X is the number of dice and
+        N is the number of sides
+    X and N must be integers
+
+Roll Lang supports dice with at least 1 side. When you use the **XdN** format the dice are summed.
+
+To roll a 20 sided dice enter
+
+    /r d20
+
+To roll four six sided dice and add them together enter
+
+    /r 4d6
+
+### Computed Dice
+
+    ( [expression] )dN
+    ( [expression] )d( [expression] )
+                    d( [expression] )
+                   Xd( [expression] )
+
+### Math Operations
+
+Roll Lang supports all of the comman math operators. They are listed below from lowest to highest precedence.
+
+    Addition+ and Subtraction-
+    Multiplication* and Division/
+    Power^ or **
+    Unary Minus-
+    Parentheses( and )
+
+### Functions
+
+    floor( [expression] )
+    ceil( [expression] )
+    round( [expression] )
+    abs( [expression] )
+
+## Advanced Features
+
+TODO
+
+### Roll Queries
+
+TODO
+
+### Macros
+
+TODO
+
+### Dice Modifiers
+
+TODO
+
+### Roll Queries
+
+TODO
+
+### Macros
+
+TODO
+
+### Dice Modifiers
+
+TODO
+
+#### Rerolls
+
+TODO
+
+#### Exploding Dice
+
+TODO
+
+#### Compounding Exploding Dice
+
+TODO
+
+# Formal Grammer(EBNF)
+
+    <roll> ::=
+          <explicit_roll>
+        | <inline_roll>
+
+    <explicit_roll> ::=
+          ("/roll" | "/r") <expression> ["\"]
+
+    <inline_roll> ::=
+          "[[" <expression> "]]"
+
+    <expression> ::=
+          <expression> ("+" | "-") <mul_div>
+        | <mul_div>
+
+    <mul_div> ::=
+          <mul_div> ("*" | "/") <power>
+        | <power>
+
+    <power> ::=
+          <unary> ("**" | "^") <power>
+        | <unary>
+
+    <unary> ::=
+          [<inline_comment>] "-" <unary>
+        | [<inline_comment>] <atom> [<inline_comment>]
+
+    <atom> ::=
+          <function>
+        | <dice>
+        | <number>
+        | <roll_query>
+        | "(" <expression> ")"
+
+    <function> ::=
+         <function_name> "(" <expression> ")"
+
+    <function_name> ::=
+          "abs"
+        | "ceil"
+        | "floor"
+        | "round"
+
+    <number> ::=
+          <integer>
+        | <float>
+
+    <integer> ::=
+          {"0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"}-
+
+    <float> ::=
+          <integer> "." <integer>
+
+    <roll_query> ::=
+          "?{" <any> ["|" <expression>] "}"
+
+    <inline_comment> ::=
+          "[" <any>+ "]"
+
+    <dice> ::=
+          (<normal> | <fate> | <computed>) [<modifiers>] [<inline_comment>]
+
+    NOTE: <modifiers> is incomplete
+
+    <modifiers> ::=
+          [<exploding> | <compounding>]
+        | [(<high> [<low>] | <low> [<high>])]
+        | [<critical>]
+        | [<successes>]
+
+    <normal> ::=
+          [<integer> | <roll_query>] "d" (<integer> | <roll_query>)
+
+    <fate> ::=
+          [<integer> | <roll_query>] "dF"
+
+    <computed> ::=
+          "(" <expression> ")" "d" "(" <expression> ")"
+        | "(" <expression> ")" "d" (<integer> | <roll_query>)
+        | [(<integer> | <roll_query>)] "d" "(" <expression> ")"
+
+    <exploding> ::=
+          "!" [<integer> | <roll_query>]
+        | "!" <comparison_operator> (<integer> | <roll_query>)
+
+    <compounding> ::=
+          "!!" [(<integer> | <roll_query>)]
+        | "!!" <comparison_operator> (<integer> | <roll_query>)]
+
+    <high> ::=
+          ("dh" | "k" | "kh") (<integer> | <roll_query>)
+
+    <low> ::=
+          ("d" | "dl" | "kl") (<integer> | <roll_query>)
+
+    <reroll> ::=
+          "r" (<integer> | <roll_query>) [reroll]
+        | "r" <comparison_operator> (<integer> | <roll_query>) [reroll]
+
+    <successes> ::=
+          {<comparison_operator> (<integer> | <roll_query>)}-
+
+    <critical> ::=
+          {("cs" | "cf") [<comparison_operator>] (<integer> | <roll_query>)}-
+
+    <comparison_operator> ::=
+          "="
+        | "<"
+        | "<="
+        | ">"
+        | ">="
