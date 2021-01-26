@@ -2,19 +2,19 @@
 
 ## Help
 
-* Quick Guide
-* Advanced Features
-* Formal Grammer(EBNF)
+* [Quick Guide](https://github.com/jacobguenther/roll_lang/wiki/Home/#quick-guide)
+* [Advanced Features](https://github.com/jacobguenther/roll_lang/wiki/Home/#advanced-features)
+* [Formal Grammer(EBNF)](https://github.com/jacobguenther/roll_lang/wiki/Home/#formal-grammerebnf)
 
 ## Quick Guide
 
-* Rolling
-* Inline Rolls
-* Inline Comments
-* Dice
-* Computed Dice
-* Math Operations
-* Builtin Functions
+* [Rolling](https://github.com/jacobguenther/roll_lang/wiki/Home/#rolling)
+* [Inline Rolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#inline-rolls)
+* [Comments](https://github.com/jacobguenther/roll_lang/wiki/Home/#comments)
+* [Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#dice)
+* [Computed Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#computed-dice)
+* [Math Operations](https://github.com/jacobguenther/roll_lang/wiki/Home/#math-operations)
+* [Builtin Functions](https://github.com/jacobguenther/roll_lang/wiki/Home/#builtin-functions)
 
 ### Rolling
 
@@ -51,7 +51,7 @@ This would display
 
     Rolling my attack (12) + (7) = 19
 
-### Inline Comments
+### Comments
 
     [comment goes here]
 
@@ -104,7 +104,7 @@ Roll Lang supports all of the comman math operators. They are listed below from 
     Unary Minus-
     Parentheses( and )
 
-### Functions
+### Builtin Functions
 
     floor( [expression] )
     ceil( [expression] )
@@ -113,35 +113,28 @@ Roll Lang supports all of the comman math operators. They are listed below from 
 
 ## Advanced Features
 
-TODO
+* [Roll Queries](https://github.com/jacobguenther/roll_lang/wiki/Home/#roll-queries)
+* [Roll Modifiers](https://github.com/jacobguenther/roll_lang/wiki/Home/#roll-modifiers)
+* [Macros](https://github.com/jacobguenther/roll_lang/wiki/Home/#macros)
 
 ### Roll Queries
 
 TODO
 
-### Macros
+### Roll Modifiers
 
-TODO
-
-### Dice Modifiers
-
-TODO
-
-### Roll Queries
-
-TODO
-
-### Macros
-
-TODO
-
-### Dice Modifiers
-
-TODO
+* [Rerolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#rerolls)
+* [Success/Fail Rolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#successfail-rolls)
+* [Exploding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#exploding-dice)
+* [Compounding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#compounding-dice)
 
 #### Rerolls
 
 TODO
+
+#### Success/Fail Rolls
+
+NOT IMPLEMENTED YET
 
 #### Exploding Dice
 
@@ -150,6 +143,11 @@ TODO
 #### Compounding Exploding Dice
 
 TODO
+
+### Macros
+
+TODO
+
 
 # Formal Grammer(EBNF)
 
