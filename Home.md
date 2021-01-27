@@ -179,8 +179,10 @@ TODO
 
     <atom> ::=
           <function>
-        | <dice>
-        | <number>
+        | [<tooltip>] <dice>
+        | <dice> [<tooltip>]
+        | [<tooltip>] <number>
+        | <number> [<tooltip>]
         | <roll_query>
         | "(" <expression> ")"
 
@@ -209,8 +211,11 @@ TODO
     <inline_comment> ::=
           "[" <any>+ "]"
 
+    <tooltip> ::=
+          "[?" <any>+ "]"
+
     <dice> ::=
-          (<normal> | <fate> | <computed>) [<modifiers>] [<inline_comment>]
+          (<normal> | <fate> | <computed>) [<modifiers>]
 
     NOTE: <modifiers> is incomplete
 
