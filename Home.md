@@ -9,12 +9,10 @@
 ## Quick Guide
 
 * [Rolling](https://github.com/jacobguenther/roll_lang/wiki/Home/#rolling)
-* [Inline Rolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#inline-rolls)
-* [Comments](https://github.com/jacobguenther/roll_lang/wiki/Home/#comments)
 * [Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#dice)
-* [Computed Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#computed-dice)
 * [Math Operations](https://github.com/jacobguenther/roll_lang/wiki/Home/#math-operations)
 * [Builtin Functions](https://github.com/jacobguenther/roll_lang/wiki/Home/#builtin-functions)
+* [Comments](https://github.com/jacobguenther/roll_lang/wiki/Home/#comments)
 
 ### Rolling
 
@@ -37,35 +35,6 @@ So to exclude the second + 3 we use a backslash like so
 
     Rolling my attack /r d20 + 3 \ +3 is my str modifier
 
-    
-### Inline Rolls
-
-    [[ [roll goes here] ]]
-
-Inline rolls can be used on their own or embedded in a larger roll. They will only display their final result.
-Inline rolls can be useful if you want to group all of your modifiers together.
-
-    Rolling my attack /r d20 + [[ 3 + 4]]
-
-This would display
-
-    Rolling my attack (12) + (7) = 19
-
-### Comments
-
-    [comment goes here]
-
-You can add comments inside your roll by surrounding your comment with braces. This can be useful for labelling parts of your roll.
-
-    I deal /r d6[spear] + 3[str mod] + 4[prof bonus] \ damage
-
-    I deal (4)[spear] + 3[str mod] + 4[prof bonus] = 11 damage
-
-Comments can be combined with inline rolls like so
-
-    I deal /r d6[spear] + [[ 3[str mod] + 4[prof bonus] ]][modifiers] \ damage
-
-    I deal (4)[spear] + (7)[modifiers] = 11 damage
 
 ### Dice
 
@@ -87,22 +56,17 @@ To roll four six sided dice and add them together enter
 
     /r 4d6
 
-### Computed Dice
-
-    ( [expression] )dN
-    ( [expression] )d( [expression] )
-                    d( [expression] )
-                   Xd( [expression] )
+    (2+1+5+4) = 12
 
 ### Math Operations
 
-Roll Lang supports all of the comman math operators. They are listed below from lowest to highest precedence.
-
-    Addition+ and Subtraction-
-    Multiplication* and Division/
-    Power^ or **
-    Unary Minus-
-    Parentheses( and )
+    + Addition
+    - Subtraction
+    * Multiplication
+    / Division
+    ^ or ** Power
+    - Unary Minus
+    () Parentheses
 
 ### Builtin Functions
 
@@ -111,11 +75,58 @@ Roll Lang supports all of the comman math operators. They are listed below from 
     round( [expression] )
     abs( [expression] )
 
+**floor**, **ceil**, and **round** convert decimal numbers to integers by rounding down, up, or to the closest integer respectively.
+
+**abs** stands for absolute value.
+
+### Comments
+
+    [comment goes here]
+
+You can add comments inside your roll by surrounding your comment with braces. This can be useful for labelling parts of your roll.
+
+    I deal /r d6[spear] + 3[str mod] + 4[prof bonus] \ damage
+
+    I deal (4)[spear] + 3[str mod] + 4[prof bonus] = 11 damage
+
+Comments can be combined with inline rolls like so
+
+    I deal /r d6[spear] + [[ 3[str mod] + 4[prof bonus] ]][modifiers] \ damage
+
+    I deal (4)[spear] + (7)[modifiers] = 11 damage
+
 ## Advanced Features
 
+* [Inline Rolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#inline-rolls)
+* [Tooltips](https://github.com/jacobguenther/roll_lang/wiki/Home/#inline-rolls)
+* [Computed Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#computed-dice)
 * [Roll Queries](https://github.com/jacobguenther/roll_lang/wiki/Home/#roll-queries)
 * [Roll Modifiers](https://github.com/jacobguenther/roll_lang/wiki/Home/#roll-modifiers)
 * [Macros](https://github.com/jacobguenther/roll_lang/wiki/Home/#macros)
+
+### Inline Rolls
+
+    [[ [roll goes here] ]]
+
+Inline rolls can be used on their own or embedded in a larger roll. They will only display their final result.
+Inline rolls can be useful if you want to group all of your modifiers together.
+
+    Rolling my attack /r d20 + [[ 3 + 4]]
+
+This would display
+
+    Rolling my attack (12) + (7) = 19
+
+### Tooltips
+
+TODO
+
+### Computed Dice
+
+    ( [expression] )dN
+    ( [expression] )d( [expression] )
+                    d( [expression] )
+                   Xd( [expression] )
 
 ### Roll Queries
 
@@ -124,11 +135,16 @@ TODO
 ### Roll Modifiers
 
 * [Rerolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#rerolls)
+* [Drop/Keep](https://github.com/jacobguenther/roll_lang/wiki/Home/#dropkeep)
 * [Success/Fail Rolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#successfail-rolls)
 * [Exploding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#exploding-dice)
 * [Compounding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#compounding-dice)
 
 #### Rerolls
+
+TODO
+
+#### Drop/Keep
 
 TODO
 
