@@ -138,6 +138,7 @@ TODO
 * [Drop/Keep](https://github.com/jacobguenther/roll_lang/wiki/Home/#dropkeep)
 * [Success/Fail Rolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#successfail-rolls)
 * [Exploding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#exploding-dice)
+* [Penetrating Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#penetrating-dice)
 * [Compounding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#compounding-dice)
 
 #### Rerolls
@@ -153,6 +154,10 @@ TODO
 NOT IMPLEMENTED YET
 
 #### Exploding Dice
+
+TODO
+
+#### Penetrating Dice
 
 TODO
 
