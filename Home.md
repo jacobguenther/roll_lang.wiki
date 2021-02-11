@@ -68,22 +68,27 @@ To roll four six sided dice and add them together enter
     - Unary Minus
     () Parentheses
 
+The above list is the order of precedence from lowest to highest.
+
 ### Builtin Functions
 
     floor( [expression] )
     ceil( [expression] )
     round( [expression] )
+    round_half_down( [expression] ) **Not implemented yet**
     abs( [expression] )
 
-**floor**, **ceil**, and **round** convert decimal numbers to integers by rounding down, up, or to the closest integer respectively.
-
-**abs** stands for absolute value.
+**floor** rounds a decimal number down to the next integer.
+**ceil** rounds a decimal number up to the next integer.
+**round** rounds a decimal number to the nearest integer and on 0.5 rounds up.
+**round_half_down** similar to round but rounds down on 0.5.
+**abs** takes the absolute value of an integer or decimal.
 
 ### Comments
 
     [comment goes here]
 
-You can add comments inside your roll by surrounding your comment with braces. This can be useful for labelling parts of your roll.
+You can add comments inside your roll by surrounding your comment with braces. This can be useful for labelling parts of your roll. Comments can go before and/or after any number or dice expression.
 
     I deal /r d6[spear] + 3[str mod] + 4[prof bonus] \ damage
 
@@ -119,7 +124,18 @@ This would display
 
 ### Tooltips
 
-TODO
+    [? Tooltip goes here]
+
+Tooltips can be added before or after a number or dice expression. Each number or dice expression can have only one tooltip.
+
+    /r d8[? damage dice]
+
+This would display as 
+
+    [(4) tip: damage dice] = 4
+
+Which doesn't make it much different than a comment but with the right framework can be used to display "damage dice" only when the mouse hovers over the "(4)."
+
 
 ### Computed Dice
 
@@ -128,9 +144,24 @@ TODO
                     d( [expression] )
                    Xd( [expression] )
 
+Computed dice rely on an expression rather than a fixed integer for the number of dice and/or the number of sides. The expression must be an expression that evaluates to an integer.
+
 ### Roll Queries
 
-TODO
+    {? [prompt] | [default] }
+    {? [prompt] }
+
+Roll queries can be used to ask the user for more information. For example during an attack roll it might be useful to ask a user if they have any additional buffs. The default response is optional.
+
+The prompt can include any text that is not a horizontal bar **|** and the default can contain any text that is not a right curly brace **}**.
+
+    /r d8 + 4[STR] + {? What other modifiers do you have other than strength? | 1[Proficiency] }
+
+    What other modifiers do you have other than strength?
+    1[Proficiency]
+    (5) + 4[STR] + 1[Proficiency]
+
+In the above example the user is prompted with a question and given a default response that they can edit. The response was not edited so the default was used.
 
 ### Roll Modifiers
 
@@ -147,7 +178,7 @@ TODO
 
 #### Drop/Keep
 
-TODO
+NOT IMPLEMENTED YET
 
 #### Success/Fail Rolls
 
@@ -215,6 +246,7 @@ TODO
         | "ceil"
         | "floor"
         | "round"
+        | "round_half_down"
 
     <number> ::=
           <integer>
@@ -241,10 +273,11 @@ TODO
     NOTE: <modifiers> is incomplete
 
     <modifiers> ::=
-          [<exploding> | <compounding>]
+          [<exploding> | <penetrating> | <compounding>]
         | [(<high> [<low>] | <low> [<high>])]
         | [<critical>]
         | [<successes>]
+        | [<sort>]
 
     <normal> ::=
           [<integer> | <roll_query>] "d" (<integer> | <roll_query>)
@@ -280,6 +313,10 @@ TODO
 
     <critical> ::=
           {("cs" | "cf") [<comparison_operator>] (<integer> | <roll_query>)}-
+
+    <sort> ::=
+          ("s" | "sa")
+        | "sd"
 
     <comparison_operator> ::=
           "="
