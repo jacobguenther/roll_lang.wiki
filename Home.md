@@ -88,11 +88,11 @@ The above list is the order of precedence from lowest to highest.
 
     [comment goes here]
 
-You can add comments inside your roll by surrounding your comment with braces. This can be useful for labelling parts of your roll. Comments can go before and/or after any number or dice expression.
+You can add comments inside your roll by surrounding your comment with braces. This can be useful for labelling parts of your roll. Comments can go almost anywhere in a roll but two comments can not be back to back.
 
-    I deal /r d6[spear] + 3[str mod] + 4[prof bonus] \ damage
+    I deal /r [spear]d6 + 3[str mod] + 4[prof bonus] \ damage
 
-    I deal (4)[spear] + 3[str mod] + 4[prof bonus] = 11 damage
+    I deal [spear](4) + 3[str mod] + 4[prof bonus] = 11 damage
 
 Comments can be combined with inline rolls like so
 
@@ -124,17 +124,26 @@ This would display
 
 ### Tooltips
 
-    [? Tooltip goes here]
+    [? Tooltip goes here]Number or Dice Roll Here
+    Number or Dice Roll Here[? Tooltip goes here]
 
 Tooltips can be added before or after a number or dice expression. Each number or dice expression can have only one tooltip.
 
     /r d8[? damage dice]
 
+Is the same as
+
+    /r [? damage dice]d8
+
 This would display as 
 
     [(4) tip: damage dice] = 4
 
-Which doesn't make it much different than a comment but with the right framework can be used to display "damage dice" only when the mouse hovers over the "(4)."
+You can also use tooltips as well as comments.
+
+    /r [Say something before d8][? This is my tooltip]d8[Say something after d8]
+
+Tooltips are very similar to comments but with the right framework can be used to display them only when the mouse hovers over the something.
 
 
 ### Computed Dice
