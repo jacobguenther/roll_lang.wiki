@@ -19,7 +19,7 @@
 ##### [Success/Fail Rolls](https://github.com/jacobguenther/roll_lang/wiki#successfail-rolls)
 ##### [Exploding Dice](https://github.com/jacobguenther/roll_lang/wiki#exploding-dice)
 ##### [Penetrating Dice](https://github.com/jacobguenther/roll_lang/wiki#penetrating-dice)
-##### [Compounding Dice](https://github.com/jacobguenther/roll_lang/wiki#compounding-dice)
+##### [Compounding Dice](https://github.com/jacobguenther/roll_lang/wiki#compounding-exploding-dice)
 
 #### [Macros](https://github.com/jacobguenther/roll_lang/wiki#macros)
 
