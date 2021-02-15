@@ -75,7 +75,7 @@ The above list is the order of precedence from lowest to highest.
     floor( [expression] )
     ceil( [expression] )
     round( [expression] )
-    round_half_down( [expression] ) **Not implemented yet**
+    round_half_down( [expression] )
     abs( [expression] )
 
 **floor** rounds a decimal number down to the next integer.
@@ -145,6 +145,8 @@ You can also use tooltips as well as comments.
 
 Tooltips are very similar to comments but with the right framework can be used to display them only when the mouse hovers over the something.
 
+Tooltips are not a stable feature.
+
 
 ### Computed Dice
 
@@ -162,7 +164,7 @@ Computed dice rely on an expression rather than a fixed integer for the number o
 
 Roll queries can be used to ask the user for more information. For example during an attack roll it might be useful to ask a user if they have any additional buffs. The default response is optional.
 
-The prompt can include any text that is not a horizontal bar **|** and the default can contain any text that is not a right curly brace **}**.
+The prompt can include any text that is not a horizontal bar **|** or a right curly brace **}**, and the default can contain any text that is not a right curly brace **}**.
 
     /r d8 + 4[STR] + {? What other modifiers do you have other than strength? | 1[Proficiency] }
 
@@ -180,6 +182,7 @@ In the above example the user is prompted with a question and given a default re
 * [Exploding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#exploding-dice)
 * [Penetrating Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#penetrating-dice)
 * [Compounding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#compounding-dice)
+* [Sort](https://github.com/jacobguenther/roll_lang/wiki/Home/#sort)
 
 #### Rerolls
 
@@ -204,6 +207,10 @@ TODO
 #### Compounding Exploding Dice
 
 TODO
+
+#### Sort
+
+NOT IMPLEMENTED YET
 
 ### Macros
 
