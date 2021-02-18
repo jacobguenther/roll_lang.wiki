@@ -184,9 +184,38 @@ In the above example the user is prompted with a question and given a default re
 * [Compounding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#compounding-dice)
 * [Sort](https://github.com/jacobguenther/roll_lang/wiki/Home/#sort)
 
+Something you will see in many of the roll modifiers are comparisons. The comparisons listed below are valid anywhere comparisons can be used.
+
+    > greater than
+    < less than
+    = equal to
+    >= greater than or equal to
+    <= less than or equal to
+
+Note: An error will be returned if a combination of modifiers that would result in rerolling or exploding on every roll is used.
+
 #### Rerolls
 
-TODO
+    [dice]rN
+    [dice]r[comparison]N
+
+Reroll modifiers will reroll dice if their condition is met. If a dice is rerolled the original value is not added to the roll. You can use comparisons with the reroll modifier like so
+
+    /r 4d6r<=2
+
+This will reroll any dice that is equal to 1 or 2. You could write this another way using multiple reroll modifiers.
+
+    /r 4d6r1r2
+
+The result might look like
+
+    (3+not_counted(2)+3+4+6) = 16
+
+In the form rN whenever N is rolled on the dice the dice will be rerolled. This is a shorthand for r=N.
+
+    /r d20r1
+
+This will reroll the d20 if a 1 is rolled. 
 
 #### Drop/Keep
 
@@ -198,13 +227,25 @@ NOT IMPLEMENTED YET
 
 #### Exploding Dice
 
+    [dice]!
+    [dice]!N
+    [dice]![comparison]N
+
 TODO
 
 #### Penetrating Dice
 
+    [dice]!p
+    [dice]!pN
+    [dice]!p[comparison]N
+
 TODO
 
 #### Compounding Exploding Dice
+
+    [dice]!!
+    [dice]!!N
+    [dice]!![comparison]N
 
 TODO
 
