@@ -219,7 +219,36 @@ This will reroll the d20 if a 1 is rolled.
 
 #### Drop/Keep
 
-NOT IMPLEMENTED YET
+##### Drop Lowest
+
+    dlN
+    dN
+    Where N is an integer
+
+The drop lowest modifier will drop the lowest N number of dice. Dropped dice will not be counted towards the result.
+
+##### Drop Highest
+
+    dhN
+    Where N is an integer
+
+
+The drop highest modifier will drop the highest N number of dice. Dropped dice will not be counted towards the result.
+
+##### Keep Lowest
+
+    klN
+    Where N is an integer
+
+The keep lowest modifier will drop all but the lowest N number of dice. Dropped dice will not be counted towards the result.
+
+##### Keep Highest
+
+    khN
+    kN
+    Where N is an integer
+
+The keep highest modifier will drop all but the highest N number of dice. Dropped dice will not be counted towards the result.
 
 #### Success/Fail Rolls
 
@@ -330,8 +359,9 @@ TODO
     NOTE: <modifiers> is incomplete
 
     <modifiers> ::=
-          [<exploding> | <penetrating> | <compounding>]
-        | [(<high> [<low>] | <low> [<high>])]
+          [(<exploding> | <penetrating> | <compounding>)]
+        | [<reroll>]
+        | [(<drop_high> | <drop_low> | <keep_low> | <keep_high>)]
         | [<critical>]
         | [<successes>]
         | [<sort>]
@@ -348,18 +378,28 @@ TODO
         | [(<integer> | <roll_query>)] "d" "(" <expression> ")"
 
     <exploding> ::=
-          "!" [<integer> | <roll_query>]
-        | "!" <comparison_operator> (<integer> | <roll_query>)
+          "!" [(<integer> | <roll_query>)] [<exploding>]
+        | "!" <comparison_operator> (<integer> | <roll_query>) [<exploding>]
+
+    <penetrating> ::=
+          "!p" [(<integer> | <roll_query>)] [<penetrating>]
+        | "!p" <comparison_operator> (<integer> | <roll_query>) [<penetrating>]
 
     <compounding> ::=
-          "!!" [(<integer> | <roll_query>)]
-        | "!!" <comparison_operator> (<integer> | <roll_query>)]
+          "!!" [(<integer> | <roll_query>)] [<compounding>]
+        | "!!" <comparison_operator> (<integer> | <roll_query>) [<compounding>]
 
-    <high> ::=
-          ("dh" | "k" | "kh") (<integer> | <roll_query>)
+    <drop_low> ::=
+          ("dl" | "d") (<integer> | <roll_query>)
 
-    <low> ::=
-          ("d" | "dl" | "kl") (<integer> | <roll_query>)
+    <drop_high> ::=
+          "dh" (<integer> | <roll_query>)
+
+    <keep_low> ::=
+          "kl" (<integer> | <roll_query>)
+
+    <drop_high> ::=
+          ("k" | "kh") (<integer> | <roll_query>)
 
     <reroll> ::=
           "r" (<integer> | <roll_query>) [reroll]
