@@ -1,4 +1,4 @@
-## [Help](https://github.com/jacobguenther/roll_lang/wiki#help)
+## [Help](#help)
 
 ### [Quick Guide](https://github.com/jacobguenther/roll_lang/wiki#quick-guide)
 #### [Rolling](https://github.com/jacobguenther/roll_lang/wiki#rolling)
