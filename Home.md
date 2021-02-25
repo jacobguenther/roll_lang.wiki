@@ -8,11 +8,11 @@
 
 ## Quick Guide
 
-* [Rolling](https://github.com/jacobguenther/roll_lang/wiki/Home/#rolling)
-* [Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#dice)
-* [Math Operations](https://github.com/jacobguenther/roll_lang/wiki/Home/#math-operations)
-* [Builtin Functions](https://github.com/jacobguenther/roll_lang/wiki/Home/#builtin-functions)
-* [Comments](https://github.com/jacobguenther/roll_lang/wiki/Home/#comments)
+* [Rolling](#rolling)
+* [Dice](#dice)
+* [Math Operations](#math-operations)
+* [Builtin Functions](#builtin-functions)
+* [Comments](#comments)
 
 ### Rolling
 
@@ -102,12 +102,12 @@ Comments can be combined with inline rolls like so
 
 ## Advanced Features
 
-* [Inline Rolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#inline-rolls)
-* [Tooltips](https://github.com/jacobguenther/roll_lang/wiki/Home/#inline-rolls)
-* [Computed Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#computed-dice)
-* [Roll Queries](https://github.com/jacobguenther/roll_lang/wiki/Home/#roll-queries)
-* [Roll Modifiers](https://github.com/jacobguenther/roll_lang/wiki/Home/#roll-modifiers)
-* [Macros](https://github.com/jacobguenther/roll_lang/wiki/Home/#macros)
+* [Inline Rolls](#inline-rolls)
+* [Tooltips](#inline-rolls)
+* [Computed Dice](#computed-dice)
+* [Roll Queries](#roll-queries)
+* [Roll Modifiers](#roll-modifiers)
+* [Macros](#macros)
 
 ### Inline Rolls
 
