@@ -1,6 +1,7 @@
 ## [Help](#help)
----
+
 ### [Quick Guide](#quick-guide)
+---
 #### [Rolling](#rolling)
 #### [Dice](#dice)
 #### [Math Operations](#math-operations)
