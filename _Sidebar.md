@@ -20,6 +20,7 @@
 ##### [Exploding Dice](https://github.com/jacobguenther/roll_lang/wiki#exploding-dice)
 ##### [Penetrating Dice](https://github.com/jacobguenther/roll_lang/wiki#penetrating-dice)
 ##### [Compounding Dice](https://github.com/jacobguenther/roll_lang/wiki#compounding-exploding-dice)
+##### [Sort](https://github.com/jacobguenther/roll_lang/wiki#sort)
 
 #### [Macros](https://github.com/jacobguenther/roll_lang/wiki#macros)
 
