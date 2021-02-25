@@ -176,13 +176,13 @@ In the above example the user is prompted with a question and given a default re
 
 ### Roll Modifiers
 
-* [Rerolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#rerolls)
-* [Drop/Keep](https://github.com/jacobguenther/roll_lang/wiki/Home/#dropkeep)
-* [Success/Fail Rolls](https://github.com/jacobguenther/roll_lang/wiki/Home/#successfail-rolls)
-* [Exploding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#exploding-dice)
-* [Penetrating Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#penetrating-dice)
-* [Compounding Dice](https://github.com/jacobguenther/roll_lang/wiki/Home/#compounding-dice)
-* [Sort](https://github.com/jacobguenther/roll_lang/wiki/Home/#sort)
+* [Rerolls](#rerolls)
+* [Drop/Keep](#dropkeep)
+* [Success/Fail Rolls](#successfail-rolls)
+* [Exploding Dice](#exploding-dice)
+* [Penetrating Dice](#penetrating-dice)
+* [Compounding Dice](#compounding-dice)
+* [Sort](#sort)
 
 Something you will see in many of the roll modifiers are comparisons. The comparisons listed below are valid anywhere comparisons can be used.
 
@@ -280,7 +280,19 @@ TODO
 
 #### Sort
 
-NOT IMPLEMENTED YET
+##### Sort Ascending
+
+    sa
+    s
+
+Sort dice rolls in ascending order
+
+##### Sort Descending
+
+     sd
+
+Sort dice rolls in descending order
+
 
 ### Macros
 
