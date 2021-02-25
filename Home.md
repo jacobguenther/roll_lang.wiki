@@ -2,9 +2,9 @@
 
 ## Help
 
-* [Quick Guide](https://github.com/jacobguenther/roll_lang/wiki/Home/#quick-guide)
-* [Advanced Features](https://github.com/jacobguenther/roll_lang/wiki/Home/#advanced-features)
-* [Formal Grammer(EBNF)](https://github.com/jacobguenther/roll_lang/wiki/Home/#formal-grammerebnf)
+* [Quick Guide](#quick-guide)
+* [Advanced Features](#advanced-features)
+* [Formal Grammer(EBNF)](#formal-grammerebnf)
 
 ## Quick Guide
 
