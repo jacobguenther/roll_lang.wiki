@@ -1,8 +1,8 @@
 # Roll Lang
 
-* [Getting Started](wiki/Getting_started.md)
-* [Features](wiki/Features.md)
-* [Formal Grammer](wiki/Formal_Grammer.md)
+* [Getting Started](wiki/Getting_started)
+* [Features](wiki/Features)
+* [Formal Grammer](wiki/Formal_Grammer)
 
 ## Help
 
