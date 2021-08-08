@@ -1,4 +1,4 @@
-## [Help](wiki/#help)
+## [Help](wiki/home/#help)
 
 ### [Quick Guide](#quick-guide)
 ---
